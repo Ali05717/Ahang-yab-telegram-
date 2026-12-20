@@ -3,13 +3,14 @@ import telebot
 import yt_dlp
 import requests
 import subprocess
-import tempfile
+import tempfileimport logging
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 AUDD_TOKEN = os.getenv("AUDD_TOKEN")
 
 bot = telebot.TeleBot(BOT_TOKEN)
-
+if not BOT_TOKEN:
+    raise ValueError("BOT_TOKEN تنظیم نشده است")
 
 @bot.message_handler(commands=['start'])
 def start(message):
