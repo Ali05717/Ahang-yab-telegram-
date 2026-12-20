@@ -1,4 +1,4 @@
-name: Telegram Bot Workflow
+name: Bot Workflow
 
 on:
   push:
@@ -7,25 +7,23 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  bot:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
 
-      - name: Install dependencies
+      - name: Install requirements
         run: |
-          if [ -f requirements.txt ]; then
-            pip install -r requirements.txt
-          fi
+          pip install -r requirements.txt
 
-      - name: Check bot files
-        run: |
-          ls -la
-          echo "Bot workflow completed successfully"
+      - name: Run Bot
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python main.py
