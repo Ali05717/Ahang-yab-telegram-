@@ -99,4 +99,9 @@ def other(message):
     bot.reply_to(message, "لطفاً لینک ریلز اینستاگرام رو بفرست.")
 
 
-bot.infinity_polling()
+bot.infinity_polling()cat main.py > /sdcard/main.txt
+
+nano main.py
+import tempfile
+import logging
+
